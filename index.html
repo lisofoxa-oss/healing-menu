@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Выздоравливай, Алиса!</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#fef9f3;--bg2:#fff5eb;--bg3:#fef0e0;
+  --card:#ffffff;--card2:#fffbf5;
+  --peach:#e8956a;--peach2:#f0a87e;--peach-soft:rgba(232,149,106,0.08);
+  --mint:#7ab8a0;--mint2:#5ea88a;--mint-soft:rgba(122,184,160,0.08);
+  --honey:#d4a24c;--honey2:#e0b666;--honey-soft:rgba(212,162,76,0.08);
+  --lavender:#a08cc0;--lavender-soft:rgba(160,140,192,0.08);
+  --text:#3a2e24;--text2:#6a5e52;--text3:#9a8e82;--text4:#c0b4a8;
+  --border:#ede4d8;--border2:#ddd4c8;
+  --shadow:0 2px 16px rgba(58,46,36,0.06);
+  --shadow-hover:0 4px 24px rgba(232,149,106,0.12);
+}
+body{
+  font-family:'Nunito',sans-serif;color:var(--text);
+  background:var(--bg);min-height:100vh;
+}
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 30% 10%,rgba(232,149,106,0.06) 0%,transparent 50%),
+    radial-gradient(ellipse at 70% 90%,rgba(122,184,160,0.05) 0%,transparent 50%);
+}
+
+.page{position:relative;z-index:1;max-width:600px;margin:0 auto;padding:0 16px 80px}
+
+/* HEADER */
+.header{text-align:center;padding:50px 0 30px}
+.header-emoji{font-size:56px;display:block;margin-bottom:16px;animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.header h1{
+  font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,5vw,2.6rem);
+  font-weight:700;color:var(--text);line-height:1.2;margin-bottom:6px;
+}
+.header h1 em{color:var(--peach);font-style:italic}
+.header p{font-size:14px;color:var(--text2);line-height:1.7;max-width:400px;margin:0 auto}
+
+/* TIPS BOX */
+.tips{
+  margin:24px 0;padding:20px;background:var(--mint-soft);
+  border:1px solid rgba(122,184,160,0.2);border-radius:16px;
+}
+.tips-title{
+  font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:700;
+  color:var(--mint2);margin-bottom:10px;
+}
+.tips-list{font-size:13px;color:var(--text2);line-height:2}
+.tips-list span{display:block}
+
+/* DAY NAVIGATION */
+.day-nav{
+  display:flex;gap:8px;justify-content:center;
+  padding:20px 0;position:sticky;top:0;z-index:10;
+  background:rgba(254,249,243,0.92);backdrop-filter:blur(10px);
+}
+.day-btn{
+  padding:10px 20px;border-radius:30px;border:1.5px solid var(--border2);
+  background:var(--card);color:var(--text3);font-size:13px;font-weight:600;
+  font-family:'Nunito',sans-serif;cursor:pointer;transition:all .3s;
+}
+.day-btn:hover{border-color:var(--peach2);color:var(--peach)}
+.day-btn.active{
+  background:var(--peach);color:#fff;border-color:var(--peach);
+  box-shadow:0 2px 12px rgba(232,149,106,0.25);
+}
+
+/* DAY SECTION */
+.day{display:none;animation:fade-in .4s ease}
+.day.visible{display:block}
+@keyframes fade-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+.day-header{
+  text-align:center;padding:20px 0 16px;
+  border-bottom:1px solid var(--border);margin-bottom:20px;
+}
+.day-label{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--peach)}
+.day-title{
+  font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;color:var(--text);
+}
+.day-mood{font-size:13px;color:var(--text3);font-style:italic;margin-top:4px}
+
+/* MEAL SECTION */
+.meal{margin-bottom:24px}
+.meal-label{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 14px;border-radius:20px;font-size:11px;
+  font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  margin-bottom:12px;
+}
+.meal-label.breakfast{background:rgba(212,162,76,0.1);color:var(--honey)}
+.meal-label.lunch{background:var(--peach-soft);color:var(--peach)}
+.meal-label.dinner{background:var(--lavender-soft);color:var(--lavender)}
+.meal-label.snack{background:var(--mint-soft);color:var(--mint2)}
+
+/* RECIPE CARD */
+.recipe{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:16px;overflow:hidden;margin-bottom:10px;
+  box-shadow:var(--shadow);transition:all .3s;
+}
+.recipe:hover{box-shadow:var(--shadow-hover);border-color:var(--border2)}
+
+.recipe-header{
+  padding:16px 18px;display:flex;align-items:center;gap:12px;cursor:pointer;
+  transition:background .2s;
+}
+.recipe-header:hover{background:var(--bg2)}
+
+.recipe-emoji{font-size:28px;flex-shrink:0}
+.recipe-info{flex:1}
+.recipe-name{font-size:15px;font-weight:700;color:var(--text);margin-bottom:2px}
+.recipe-desc{font-size:12px;color:var(--text3);line-height:1.5}
+.recipe-meta{
+  display:flex;gap:8px;margin-top:4px;
+}
+.recipe-tag{
+  font-size:10px;padding:2px 8px;border-radius:8px;
+  background:var(--bg3);color:var(--text3);font-weight:600;
+}
+.recipe-chevron{
+  font-size:14px;color:var(--text4);transition:transform .3s;flex-shrink:0;
+}
+.recipe.open .recipe-chevron{transform:rotate(180deg);color:var(--peach)}
+
+/* RECIPE BODY */
+.recipe-body{
+  max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.4,0,.2,1);
+}
+.recipe.open .recipe-body{max-height:800px}
+.recipe-content{
+  padding:0 18px 18px;border-top:1px solid var(--border);
+}
+
+.recipe-section-title{
+  font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:700;
+  color:var(--peach);margin:14px 0 8px;
+}
+
+.ingredients{font-size:13px;color:var(--text2);line-height:2}
+.ingredients span{display:block}
+
+.steps{font-size:13px;color:var(--text2);line-height:1.8;counter-reset:step}
+.step{
+  display:flex;gap:10px;margin-bottom:8px;padding:8px 10px;
+  background:var(--bg2);border-radius:10px;
+}
+.step-num{
+  width:22px;height:22px;border-radius:50%;flex-shrink:0;
+  background:var(--peach-soft);color:var(--peach);
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;margin-top:1px;
+}
+.step-text{flex:1}
+
+.recipe-tip{
+  margin-top:12px;padding:10px 14px;
+  background:var(--mint-soft);border-radius:10px;
+  font-size:12px;color:var(--mint2);line-height:1.6;
+}
+
+/* OR DIVIDER */
+.or-divider{
+  text-align:center;padding:6px 0;font-size:12px;color:var(--text4);
+  font-style:italic;
+}
+
+/* FOOTER */
+.footer{
+  text-align:center;padding:30px 0;margin-top:20px;
+  border-top:1px solid var(--border);
+}
+.footer p{font-size:14px;color:var(--text2);line-height:1.8;margin-bottom:6px}
+.footer .sig{
+  font-family:'Cormorant Garamond',serif;font-size:18px;
+  color:var(--peach);font-style:italic;margin-top:12px;
+}
+
+/* PROGRESS */
+.healing-progress{
+  margin:20px 0;padding:16px 20px;background:var(--card);
+  border:1px solid var(--border);border-radius:16px;text-align:center;
+}
+.healing-bar-label{font-size:12px;color:var(--text3);margin-bottom:8px}
+.healing-bar{
+  height:8px;background:var(--bg3);border-radius:4px;overflow:hidden;margin-bottom:6px;
+}
+.healing-fill{
+  height:100%;border-radius:4px;
+  background:linear-gradient(90deg,var(--mint),var(--mint2));
+  transition:width 1s;
+}
+.healing-emoji{font-size:20px;display:flex;justify-content:center;gap:4px}
+
+@media(max-width:420px){
+  .day-nav{gap:4px}
+  .day-btn{padding:8px 14px;font-size:12px}
+  .recipe-header{padding:14px}
+}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <span class="header-emoji">🍯</span>
+    <h1>Выздоравливай, <em>Алиса</em>!</h1>
+    <p>Меню на 4 дня — мягкое, вкусное и нежное. Всё для того, чтобы язычок зажил побыстрее, а ты — наелась и улыбнулась.</p>
+  </div>
+
+  <div class="tips">
+    <div class="tips-title">🩹 Советы для быстрого заживления</div>
+    <div class="tips-list">
+      <span>🧂 Полоскать рот тёплой водой с щепоткой соли после еды</span>
+      <span>🧊 Холодное снимает боль и отёк — мороженое и лёд в помощь</span>
+      <span>🌡️ Вся еда тёплая, не горячая — дай остыть пару минут</span>
+      <span>🚫 Избегай: кислое, острое, твёрдое, газировку, чипсы</span>
+      <span>💛 Язык заживает быстрее всего в организме — 3-5 дней!</span>
+    </div>
+  </div>
+
+  <div class="healing-progress">
+    <div class="healing-bar-label">Прогресс выздоровления</div>
+    <div class="healing-bar"><div class="healing-fill" id="healFill" style="width:0%"></div></div>
+    <div class="healing-emoji" id="healEmoji"></div>
+  </div>
+
+  <div class="day-nav" id="dayNav"></div>
+
+  <div id="daysContainer"></div>
+
+  <div class="footer">
+    <p>Главное правило: если хочется мороженое — это лекарство. Официально. Можно хоть три раза в день.</p>
+    <div class="sig">— Твой заботливый шеф-повар 🦊</div>
+  </div>
+
+</div>
+
+<script>
+const days = [
+  {
+    title: 'Нежный старт',
+    mood: 'самое мягкое, самое ласковое',
+    meals: [
+      {
+        type:'breakfast', label:'Завтрак',
+        recipes: [
+          {
+            emoji:'🥣', name:'Овсянка с бананом и мёдом',
+            desc:'Тёплая, мягкая, обволакивающая',
+            time:'10 мин', difficulty:'легко',
+            ingredients:['Овсяные хлопья — 4 ст.л.','Молоко — 200 мл','Банан — 1 шт','Мёд — 1 ч.л.','Щепотка корицы'],
+            steps:['Молоко нагрей в кастрюльке до кипения','Засыпь хлопья, убавь огонь, мешай 3-4 минуты','Сними с огня, дай остыть пару минут','Нарежь банан кружочками сверху, полей мёдом'],
+            tip:'Можно добавить ложку арахисовой пасты — будет ещё сытнее и нежнее'
+          },
+          {
+            emoji:'🍞', name:'Мягкий творог со сметаной',
+            desc:'Вообще ничего готовить не надо',
+            time:'2 мин', difficulty:'элементарно',
+            ingredients:['Творог мягкий — 150 г','Сметана — 2 ст.л.','Сахар или мёд — по вкусу','Банан — по желанию'],
+            steps:['Положи творог в миску','Добавь сметану и сахар','Перемешай вилкой до однородности','Готово. Серьёзно, всё.'],
+            tip:'Идеальный завтрак когда не хочется стоять у плиты'
+          }
+        ]
+      },
+      {
+        type:'lunch', label:'Обед',
+        recipes: [
+          {
+            emoji:'🥦', name:'Крем-суп из брокколи с сыром',
+            desc:'Бархатный, сырный, согревающий',
+            time:'25 мин', difficulty:'средне',
+            ingredients:['Брокколи — 300 г (свежая или замороженная)','Картошка — 1 средняя','Луковица — 1 маленькая','Плавленый сыр — 1 шт','Сливочное масло — 1 ст.л.','Вода или бульон — 500 мл','Соль — по вкусу'],
+            steps:['Нарежь лук мелко, картошку — кубиками','Растопи масло в кастрюле, обжарь лук 2 минуты до мягкости','Добавь картошку, брокколи, залей водой/бульоном','Вари 15 минут до мягкости','Добавь плавленый сыр, перемешай','Пробей блендером до кремовой текстуры','Дай остыть до тёплого — не горячего!'],
+            tip:'С мягким белым хлебом, размоченным в супе — идеально'
+          }
+        ]
+      },
+      {
+        type:'dinner', label:'Ужин',
+        recipes: [
+          {
+            emoji:'🥔', name:'Пюре + паровые котлетки',
+            desc:'Классика, которая не подведёт',
+            time:'40 мин', difficulty:'средне',
+            ingredients:['Картошка — 3-4 шт','Молоко — 100 мл','Сливочное масло — 30 г','Куриный фарш — 300 г','Яйцо — 1 шт','Белый хлеб — 1 ломтик','Соль — по вкусу'],
+            steps:['Картошку почисти, нарежь, свари до мягкости (20 мин)','Слей воду, добавь тёплое молоко и масло, разомни в пюре','Для котлет: хлеб размочи в молоке, смешай с фаршем и яйцом, посоли','Сформируй котлетки, готовь на пару 15-20 мин (или в духовке при 180° на пергаменте)','Выложи пюре + котлетки, дай остыть до тёплого'],
+            tip:'Если лень делать котлеты — просто пюре с маслом и тёртым сыром тоже отлично'
+          }
+        ]
+      },
+      {
+        type:'snack', label:'Перекус',
+        recipes: [
+          {
+            emoji:'🍦', name:'Мороженое',
+            desc:'Это не перекус, это лекарство',
+            time:'0 мин', difficulty:'гениально',
+            ingredients:['Мороженое — сколько захочется','Совесть — отключить'],
+            steps:['Открой морозилку','Достань мороженое','Ешь','Холод снимает отёк и обезболивает — это медицинский факт'],
+            tip:'Лучше сливочное или пломбир — без кислых добавок и орехов'
+          }
+        ]
+      }
+    ]
+  },
+  {
+    title: 'Уютный день',
+    mood: 'каши, пюре и всё что обнимает',
+    meals: [
+      {
+        type:'breakfast', label:'Завтрак',
+        recipes: [
+          {
+            emoji:'🍮', name:'Манная каша с вареньем',
+            desc:'Как в детстве, только вкуснее',
+            time:'10 мин', difficulty:'легко',
+            ingredients:['Молоко — 250 мл','Манка — 2 ст.л.','Сахар — 1 ч.л.','Сливочное масло — кусочек','Варенье (абрикосовое, клубничное) — 2 ч.л.'],
+            steps:['Нагрей молоко почти до кипения','Тонкой струйкой сыпь манку, постоянно мешая (чтобы без комочков!)','Вари 3-4 минуты, помешивая','Сними с огня, добавь масло и сахар','Выложи в миску, сверху — варенье'],
+            tip:'Секрет без комочков: сыпь манку медленно и мешай быстро. Или засыпь в холодное молоко и потом нагревай'
+          },
+          {
+            emoji:'🥞', name:'Пышный омлет',
+            desc:'Воздушный, с сыром внутри',
+            time:'8 мин', difficulty:'легко',
+            ingredients:['Яйца — 2 шт','Молоко — 3 ст.л.','Сыр тёртый — горсть','Сливочное масло — для сковороды','Соль — щепотка'],
+            steps:['Взбей яйца с молоком и солью вилкой','Растопи масло на сковороде на среднем огне','Вылей смесь, убавь огонь до минимума','Накрой крышкой, жди 4-5 минут','Посыпь сыром, сложи пополам','Дай остыть минуту перед едой'],
+            tip:'Чем тише огонь и дольше крышка — тем пышнее омлет'
+          }
+        ]
+      },
+      {
+        type:'lunch', label:'Обед',
+        recipes: [
+          {
+            emoji:'🎃', name:'Тыквенный крем-суп',
+            desc:'Сладковатый, бархатный, солнечный',
+            time:'30 мин', difficulty:'средне',
+            ingredients:['Тыква — 400 г','Картошка — 1 шт','Морковь — 1 шт','Луковица — 1 маленькая','Сливки — 100 мл','Сливочное масло — 1 ст.л.','Вода — 400 мл','Соль — по вкусу'],
+            steps:['Нарежь всё кубиками (тыкву, картошку, морковь, лук)','Обжарь лук на масле 2 минуты','Добавь остальные овощи, залей водой','Вари 20 минут до мягкости','Добавь сливки, пробей блендером','Посоли, дай остыть до тёплого'],
+            tip:'Капля мёда в тыквенный суп — секретный ингредиент. Попробуй!'
+          },
+          {
+            emoji:'🍝', name:'Паста в сливочном соусе',
+            desc:'Нежная, без кислоты, без специй',
+            time:'15 мин', difficulty:'легко',
+            ingredients:['Макароны мелкие (звёздочки, рожки) — 150 г','Сливки 10-20% — 150 мл','Сыр тёртый — 50 г','Сливочное масло — 1 ст.л.','Соль — по вкусу'],
+            steps:['Свари макароны по инструкции, слей воду','В той же кастрюле растопи масло','Влей сливки, нагрей (не кипяти!)','Добавь тёртый сыр, мешай пока расплавится','Верни макароны, перемешай','Готово — нежнейшая паста'],
+            tip:'Никакого чеснока, перца, томатов — чисто сливки и сыр. Язык скажет спасибо'
+          }
+        ]
+      },
+      {
+        type:'dinner', label:'Ужин',
+        recipes: [
+          {
+            emoji:'🐟', name:'Рыба на пару с рисом',
+            desc:'Лёгкая, нежная, полезная',
+            time:'25 мин', difficulty:'легко',
+            ingredients:['Филе белой рыбы (треска, тилапия) — 200 г','Рис — 100 г','Сливочное масло — кусочек','Соль — щепотка','Укроп — по желанию'],
+            steps:['Рис промой, свари до готовности (12-15 мин)','Рыбу посоли, готовь на пару 10-12 мин (или в духовке при 180° в фольге)','Рыба готова когда легко разделяется вилкой','Выложи рис + рыбу, добавь кусочек масла на рис'],
+            tip:'Рыба на пару развалится на нежнейшие кусочки — идеально для больного язычка'
+          }
+        ]
+      },
+      {
+        type:'snack', label:'Перекус',
+        recipes: [
+          {
+            emoji:'🍌', name:'Банановый смузи',
+            desc:'Сладкий, холодный, питательный',
+            time:'3 мин', difficulty:'элементарно',
+            ingredients:['Банан — 1 шт (чем спелее тем слаще)','Молоко — 200 мл','Мёд — 1 ч.л.','Лёд — 2-3 кубика (по желанию)'],
+            steps:['Всё кидай в блендер','Взбивай 30 секунд','Пей через трубочку','Наслаждайся'],
+            tip:'Холодный смузи = вкусное обезболивающее. Можно добавить ложку йогурта для густоты'
+          }
+        ]
+      }
+    ]
+  },
+  {
+    title: 'Вкусный день',
+    mood: 'блинчики, бульон и запечённое яблоко',
+    meals: [
+      {
+        type:'breakfast', label:'Завтрак',
+        recipes: [
+          {
+            emoji:'🥞', name:'Тонкие блинчики со сметаной',
+            desc:'Мягкие, нежные, тают во рту',
+            time:'20 мин', difficulty:'средне',
+            ingredients:['Мука — 150 г','Молоко — 300 мл','Яйцо — 1 шт','Сахар — 1 ст.л.','Растительное масло — 2 ст.л.','Щепотка соли','Сметана и варенье для подачи'],
+            steps:['Смешай яйцо, сахар, соль, молоко','Добавь муку, размешай до однородности (без комочков)','Добавь масло, перемешай','Разогрей сковороду, смажь маслом','Наливай тонким слоем, обжаривай с двух сторон по 1 минуте','Подавай со сметаной и вареньем'],
+            tip:'Тесто должно быть как жидкая сметана. Если густое — добавь ещё молока'
+          },
+          {
+            emoji:'🫐', name:'Йогурт с бананом и мёдом',
+            desc:'Для тех кому лень готовить (и правильно)',
+            time:'1 мин', difficulty:'гениально',
+            ingredients:['Йогурт натуральный — 200 г','Банан — 1 шт','Мёд — 1 ч.л.'],
+            steps:['Нарежь банан в миску','Залей йогуртом','Полей мёдом','Всё'],
+            tip:'Можно добавить мягкие ягоды — клубнику, чернику (только не кислые)'
+          }
+        ]
+      },
+      {
+        type:'lunch', label:'Обед',
+        recipes: [
+          {
+            emoji:'🍲', name:'Куриный бульон с вермишелью',
+            desc:'Лечит всё — от простуды до грусти',
+            time:'40 мин', difficulty:'средне',
+            ingredients:['Куриное филе или голень — 300 г','Морковь — 1 шт','Луковица — 1 шт','Мелкая вермишель — 3 ст.л.','Соль — по вкусу','Укроп — щепотка'],
+            steps:['Курицу залей холодной водой (1 л), доведи до кипения','Сними пенку, убавь огонь','Добавь целую луковицу и нарезанную морковь','Вари 25-30 минут на тихом огне','Достань лук (выбрось), курицу разбери на волокна','Засыпь вермишель, вари 3-4 минуты','Верни курицу, посоли, добавь укроп','Обязательно дай остыть до тёплого!'],
+            tip:'Морковь нарежь мелко — она должна быть совсем мягкой, чтобы не царапала'
+          }
+        ]
+      },
+      {
+        type:'dinner', label:'Ужин',
+        recipes: [
+          {
+            emoji:'🍚', name:'Рис с тушёными кабачками в сметане',
+            desc:'Кабачки становятся как масло',
+            time:'25 мин', difficulty:'легко',
+            ingredients:['Рис — 100 г','Кабачок — 1 средний','Сметана — 3 ст.л.','Сливочное масло — 1 ст.л.','Соль — по вкусу'],
+            steps:['Свари рис','Кабачок почисти, нарежь мелкими кубиками','Обжарь на масле 5 минут до мягкости','Добавь сметану, туши ещё 5 минут на тихом огне','Подавай рис + кабачки сверху'],
+            tip:'Кабачки тушёные в сметане — мягчайшая текстура, вообще ничего не раздражает'
+          }
+        ]
+      },
+      {
+        type:'snack', label:'Перекус',
+        recipes: [
+          {
+            emoji:'🍎', name:'Запечённое яблоко с мёдом',
+            desc:'Тёплое, мягкое, ароматное',
+            time:'25 мин', difficulty:'легко',
+            ingredients:['Яблоко — 1 шт (сладкое, не кислое!)','Мёд — 1 ч.л.','Корица — щепотка','Сливочное масло — маленький кусочек'],
+            steps:['Вырежи серединку яблока (не до конца, чтоб было как чашечка)','Положи внутрь мёд, корицу и масло','Поставь в духовку при 180° на 20 минут','Достань, дай остыть 5 минут','Ешь ложкой — оно будет мягкое как пюре внутри'],
+            tip:'Бери сладкие яблоки! Кислые (типа Гренни Смит) будут раздражать язык'
+          }
+        ]
+      }
+    ]
+  },
+  {
+    title: 'Почти здорова!',
+    mood: 'празднуем выздоровление вкусненьким',
+    meals: [
+      {
+        type:'breakfast', label:'Завтрак',
+        recipes: [
+          {
+            emoji:'🧇', name:'Сырники со сметаной',
+            desc:'Мягкие, пышные, нежные',
+            time:'20 мин', difficulty:'средне',
+            ingredients:['Творог — 250 г','Яйцо — 1 шт','Сахар — 2 ст.л.','Мука — 3 ст.л.','Щепотка соли','Масло для жарки','Сметана для подачи'],
+            steps:['Смешай творог, яйцо, сахар, соль','Добавь муку, замеси мягкое тесто','Сформируй лепёшки (мокрыми руками проще)','Обваляй в муке','Жарь на среднем огне по 3-4 минуты с каждой стороны','Подавай со сметаной. Дай чуть остыть!'],
+            tip:'Чем мягче творог — тем нежнее сырники. Зернистый лучше протереть через сито'
+          },
+          {
+            emoji:'🥣', name:'Овсянка с арахисовой пастой',
+            desc:'Сытно, кремово, белок и энергия',
+            time:'10 мин', difficulty:'легко',
+            ingredients:['Овсяные хлопья — 4 ст.л.','Молоко — 200 мл','Арахисовая паста — 1 ст.л.','Банан — половинка','Мёд — по вкусу'],
+            steps:['Свари овсянку на молоке как обычно','Сними с огня, добавь арахисовую пасту','Перемешай — паста растает и каша станет кремовой','Сверху банан и мёд'],
+            tip:'Арахисовая паста делает обычную овсянку гурманской. Попробуй — назад не захочешь'
+          }
+        ]
+      },
+      {
+        type:'lunch', label:'Обед',
+        recipes: [
+          {
+            emoji:'🥔', name:'Картофельный суп-пюре с гренками',
+            desc:'Густой, сытный, уютный',
+            time:'30 мин', difficulty:'средне',
+            ingredients:['Картошка — 4 шт','Лук — 1 шт','Сливки — 100 мл','Сливочное масло — 2 ст.л.','Вода — 500 мл','Соль — по вкусу','Белый хлеб — пара ломтиков (для гренок)'],
+            steps:['Картошку и лук нарежь, обжарь лук на масле','Добавь картошку, залей водой, вари 20 мин','Пробей блендером, влей сливки, посоли','Хлеб нарежь кубиками, подсуши на сковороде','Размочи гренки в супе перед тем как есть — так мягче'],
+            tip:'Гренки размачивать в супе — не зазорно, а вкусно. И язык не поцарапают'
+          }
+        ]
+      },
+      {
+        type:'dinner', label:'Ужин',
+        recipes: [
+          {
+            emoji:'🍝', name:'Макароны с тефтельками в сливках',
+            desc:'Праздничный ужин выздоровления',
+            time:'30 мин', difficulty:'средне',
+            ingredients:['Макароны — 150 г','Куриный фарш — 200 г','Яйцо — 1 шт','Хлеб — 1 ломтик','Сливки 10% — 200 мл','Сыр тёртый — горсть','Соль — по вкусу'],
+            steps:['Хлеб размочи в молоке, смешай с фаршем и яйцом, посоли','Скатай маленькие тефтельки (размером с грецкий орех)','Выложи в форму для духовки','Залей сливками, посыпь сыром','Духовка 180° на 20 минут','Свари макароны, подавай вместе'],
+            tip:'Маленькие тефтельки — чтобы не надо было жевать сильно. Они сами тают во рту'
+          }
+        ]
+      },
+      {
+        type:'snack', label:'Перекус',
+        recipes: [
+          {
+            emoji:'🍫', name:'Горячий шоколад',
+            desc:'Заслуженная награда',
+            time:'5 мин', difficulty:'легко',
+            ingredients:['Молоко — 250 мл','Какао — 1.5 ст.л.','Сахар — 1-2 ст.л.','Маршмеллоу — горсть (по желанию)'],
+            steps:['Нагрей молоко (не до кипения!)','Добавь какао и сахар, мешай венчиком','Продолжай нагревать, помешивая, 2 минуты','Перелей в кружку','Сверху маршмеллоу','Дай остыть до тёплого — и наслаждайся'],
+            tip:'Именно тёплый, не горячий! И можно пить перед сном — уснёшь как младенец'
+          },
+          {
+            emoji:'🍦', name:'Мороженое (опять)',
+            desc:'Потому что можно',
+            time:'0 мин', difficulty:'гениально',
+            ingredients:['Мороженое','Ложка','Настроение'],
+            steps:['Ты знаешь что делать'],
+            tip:'День 4 — ты почти здорова. Но мороженое всё ещё лекарство. Ещё минимум неделю. Как минимум.'
+          }
+        ]
+      }
+    ]
+  }
+];
+
+// Render
+let activeDay = 0;
+
+function renderNav() {
+  const nav = document.getElementById('dayNav');
+  nav.innerHTML = '';
+  days.forEach((d, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'day-btn' + (i === activeDay ? ' active' : '');
+    btn.textContent = 'День ' + (i + 1);
+    btn.onclick = () => switchDay(i);
+    nav.appendChild(btn);
+  });
+}
+
+function switchDay(idx) {
+  activeDay = idx;
+  renderNav();
+  renderDay();
+  updateHealing();
+}
+
+function renderDay() {
+  const container = document.getElementById('daysContainer');
+  const d = days[activeDay];
+  let html = '<div class="day visible">';
+  html += '<div class="day-header">';
+  html += '<div class="day-label">День ' + (activeDay + 1) + ' из 4</div>';
+  html += '<div class="day-title">' + d.title + '</div>';
+  html += '<div class="day-mood">' + d.mood + '</div>';
+  html += '</div>';
+
+  d.meals.forEach(meal => {
+    html += '<div class="meal">';
+    html += '<div class="meal-label ' + meal.type + '">' + meal.label + '</div>';
+    
+    meal.recipes.forEach((r, ri) => {
+      if (ri > 0) html += '<div class="or-divider">или</div>';
+      const id = 'r' + activeDay + meal.type + ri;
+      html += '<div class="recipe" id="' + id + '">';
+      html += '<div class="recipe-header" onclick="toggleRecipe(\'' + id + '\')">';
+      html += '<div class="recipe-emoji">' + r.emoji + '</div>';
+      html += '<div class="recipe-info">';
+      html += '<div class="recipe-name">' + r.name + '</div>';
+      html += '<div class="recipe-desc">' + r.desc + '</div>';
+      html += '<div class="recipe-meta">';
+      html += '<span class="recipe-tag">' + r.time + '</span>';
+      html += '<span class="recipe-tag">' + r.difficulty + '</span>';
+      html += '</div></div>';
+      html += '<div class="recipe-chevron">▼</div>';
+      html += '</div>';
+      
+      html += '<div class="recipe-body"><div class="recipe-content">';
+      html += '<div class="recipe-section-title">Ингредиенты</div>';
+      html += '<div class="ingredients">';
+      r.ingredients.forEach(ing => { html += '<span>• ' + ing + '</span>'; });
+      html += '</div>';
+      html += '<div class="recipe-section-title">Как готовить</div>';
+      html += '<div class="steps">';
+      r.steps.forEach((s, si) => {
+        html += '<div class="step"><div class="step-num">' + (si + 1) + '</div><div class="step-text">' + s + '</div></div>';
+      });
+      html += '</div>';
+      if (r.tip) {
+        html += '<div class="recipe-tip">💡 ' + r.tip + '</div>';
+      }
+      html += '</div></div></div>';
+    });
+    html += '</div>';
+  });
+  
+  html += '</div>';
+  container.innerHTML = html;
+}
+
+function toggleRecipe(id) {
+  document.getElementById(id).classList.toggle('open');
+}
+
+function updateHealing() {
+  const pct = ((activeDay + 1) / 4 * 100);
+  document.getElementById('healFill').style.width = pct + '%';
+  const emojis = [
+    ['🤕','→','😐','→','😊','→','😄'],
+    ['🤕','✓','😐','→','😊','→','😄'],
+    ['🤕','✓','😐','✓','😊','→','😄'],
+    ['🤕','✓','😐','✓','😊','✓','😄'],
+  ];
+  document.getElementById('healEmoji').innerHTML = emojis[activeDay].join(' ');
+}
+
+renderNav();
+renderDay();
+updateHealing();
+</script>
+</body>
+</html>
